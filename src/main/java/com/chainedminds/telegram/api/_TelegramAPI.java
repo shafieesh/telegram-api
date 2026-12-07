@@ -48,10 +48,14 @@ public class _TelegramAPI extends _API {
 
     public void call(_TelegramData request, boolean async, ApiCallback callback) {
 
+        request.account = new _TelegramData.AccountData();
+        request.client = new _TelegramData.ClientData();
+
         callPool(request, async, callback);
     }
 
     public void callHttps(_TelegramData request, boolean async, ApiCallback callback) {
+
         String requestJson = Json.getString(request);
 
         MediaType mediaType = MediaType.parse("application/json; charset=utf-8");
